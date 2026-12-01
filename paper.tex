@@ -1,0 +1,409 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Sidon subsets of (4,5)-sets: the constant is at least 8/15},pdfauthor={Amin Ouahchi}}
+
+\newtheorem{thm}{Theorem}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{plem}{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}[section]
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\capof}{\operatorname{cap}}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+
+\title{Sidon subsets of $(4,5)$-sets: the constant is at least $8/15$}
+\author{Amin Ouahchi}
+\date{December 1, 2026}
+
+\begin{document}
+
+\begin{abstract}
+A finite set of reals is a $(4,5)$-set if every four of its elements determine at least five distinct differences. Erd\H{o}s asked for the largest constant $c^*$ such that every $(4,5)$-set of $n$ elements contains a Sidon set of at least $c^* n$ elements. Gy\'arf\'as and Lehel proved $1/2 + 1/(141\cdot 76) \le c^* \le 3/5$. Ma and Tang improved this to $9/17 \le c^* \le 4/7$, and the upper bound has since been lowered to $5/9$.
+
+We prove $c^* \ge 8/15$. The main ingredient is a transversal inequality: every linear $3$-uniform hypergraph $H$ with no copy of $F_7$, the affine plane of order $3$ with two points removed, satisfies $15\tau(H) \le 3n + 4m + 2c$. Here $n$, $m$ and $c$ are the numbers of non-isolated vertices, edges and components. Combined with the local sparsity of the hypergraph of $3$-term progressions of a $(4,5)$-set, it gives $h(A) \ge (8|A| + 6c)/15$. The inequality is sharp on infinitely many connected hypergraphs.
+
+The proof was found and refereed by AI systems and has not yet been checked in full by a human; see the statement on AI use.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A set $S\subset\mathbb{R}$ is a \emph{Sidon set} if the sums $x+y$ with $x,y\in S$ and $x\le y$ are pairwise distinct, and a \emph{weak Sidon set} if this holds for $x<y$. A finite set $A\subset\mathbb{R}$ is a \emph{$(4,5)$-set} if every four elements of $A$ determine at least five distinct values among their six pairwise distances. Let $h(A)$ be the largest size of a Sidon subset of $A$, let $f(n)$ be the minimum of $h(A)$ over all $(4,5)$-sets with $n$ elements, and let $c^* = \inf_n f(n)/n$. Ma and Tang showed that $f$ is subadditive, so $c^* = \lim_n f(n)/n$ \cite{MT26}. Erd\H{o}s asked for the value of $c^*$ \cite{Erd}.
+
+Gy\'arf\'as and Lehel proved $1/2 + 1/(141\cdot 76) \le c^* \le 3/5$ \cite{GL95}. Ma and Tang proved $9/17 \le c^* \le 4/7$ \cite{MT26}. Their lower bound combines a hypergraph reformulation of Gy\'arf\'as and Lehel with a transversal theorem of Henning and Yeo for linear $F_7$-free $3$-uniform hypergraphs \cite{HY21}. Since then a self-similar construction has lowered the upper bound to $5/9$ \cite{EPD26}, with a Lean proof \cite{OPL26}, and a reweighting of the Henning--Yeo argument has given $c^* \ge 9001/17000$ \cite{OPL26}. These are the bounds recorded in \cite{Tao26} on 1 December 2026.
+
+\begin{thmA}
+Every $(4,5)$-set $A$ contains a Sidon set of at least $(8|A|+6c)/15$ elements, where $c$ is the number of components with an edge of the hypergraph of $3$-term arithmetic progressions in $A$. In particular $c^* \ge 8/15$.
+\end{thmA}
+
+Theorem A follows from a transversal inequality for linear $F_7$-free $3$-uniform hypergraphs, Theorem~\ref{thm:main} in Section~\ref{sec:main}. It is applied to the hypergraph of $3$-term progressions, which is linear and $F_7$-free \cite{GL95,MT26}, together with its local sparsity. The proof of Theorem~\ref{thm:main} takes a counterexample with the fewest edges and studies the potential $\varphi = 3n + 4m + 2c - 15\tau$. Deleting a vertex and counting bounds every degree by $3$. Small ``gadgets'' glued onto the pieces constrain their minimum transversals, and three elementary facts about $F_7$ decide when the glued hypergraphs stay in the class. A lemma of Gallai on matchings settles the case of maximum degree $2$.
+
+Theorem~\ref{thm:main} is sharp on infinitely many connected hypergraphs (Section~\ref{sec:checks}), so $8/15$ is the limit of this particular inequality. Going further needs inequalities that use more of the structure of $(4,5)$-sets; Section~\ref{sec:remarks} lists natural candidates.
+
+\section{From \texorpdfstring{$(4,5)$}{(4,5)}-sets to hypergraphs}\label{sec:sets}
+
+A \emph{$3$-AP} is a set $\{x-d, x, x+d\}$ with $d>0$, and $x$ is its \emph{middle}. For a finite $A\subset\mathbb{R}$, $H(A)$ is the $3$-uniform hypergraph on $A$ whose edges are the $3$-APs contained in $A$. A hypergraph is \emph{linear} if two distinct edges share at most one vertex. A \emph{transversal} is a set of vertices meeting every edge, and $\tau$ is the smallest size of a transversal. An \emph{independent set} is a set of vertices containing no edge, and $\alpha$ is the largest size of one.
+
+$F_7$ denotes the hypergraph with edges $\{0,1,2\}$, $\{0,3,4\}$, $\{0,5,6\}$, $\{1,3,5\}$, $\{2,4,6\}$: the affine plane $AG(2,3)$ with two points removed. A hypergraph is \emph{$F_7$-free} if it has no subhypergraph isomorphic to $F_7$.
+
+The following facts are known. We include the short proofs of Lemmas~\ref{lem:weak}--\ref{lem:linear}.
+
+\begin{lem}[{\cite[Prop.~2.2]{MT26}}]\label{lem:weak}
+Every $(4,5)$-set is weak Sidon.
+\end{lem}
+
+\begin{proof}
+Suppose $a+d = b+c$ for distinct $a,b,c,d\in A$. Four distinct numbers split into two pairs with equal sums only as smallest plus largest equals the sum of the middle two, so we may assume $a<b<c<d$. Then $d-c = b-a$ and $d-b = c-a$, so the six differences of $\{a,b,c,d\}$ take at most four values.
+\end{proof}
+
+\begin{lem}[{\cite[Lemma~2.3]{MT26}}]\label{lem:sidon}
+Let $A$ be weak Sidon. A subset $S\subseteq A$ is Sidon if and only if it contains no $3$-AP. Hence $h(A) = \alpha(H(A)) = |A| - \tau(H(A))$.
+\end{lem}
+
+\begin{proof}
+A $3$-AP $\{x-d,x,x+d\}\subseteq S$ gives $(x-d)+(x+d) = x+x$. Conversely, let $u+v = x+y$ be two different representations with $u\le v$ and $x\le y$. Four distinct elements are impossible in a weak Sidon set, and two distinct values $a<b$ give the distinct sums $2a$, $a+b$, $2b$. So exactly three distinct values $a<b<c$ occur, and $a+c = 2b$ is a $3$-AP in $S$. Finally, the complements of transversals are exactly the independent sets.
+\end{proof}
+
+\begin{lem}[{\cite[Lemma~2.4]{MT26}}]\label{lem:middles}
+Let $A$ be weak Sidon with $|A|\ge 2$. Distinct edges of $H(A)$ have distinct middles, and $\min A$ and $\max A$ are not middles. Hence $H(A)$ has at most $|A|-2$ edges.
+\end{lem}
+
+\begin{proof}
+Two edges $\{x-d_1, x, x+d_1\}$ and $\{x-d_2, x, x+d_2\}$ with $d_1\ne d_2$ give $(x-d_1)+(x+d_1) = (x-d_2)+(x+d_2)$ with four distinct elements. A middle lies strictly between the other two elements of its edge.
+\end{proof}
+
+\begin{lem}[{\cite[Lemma~2.5]{MT26}}]\label{lem:linear}
+If $A$ is a $(4,5)$-set, then $H(A)$ is linear.
+\end{lem}
+
+\begin{proof}
+Let two distinct edges share $u<v$, and put $d = v-u$. Their middles differ (Lemma~\ref{lem:middles}), so their third vertices are two of $u-d$, $(u+v)/2$, $v+d$. If they are $u-d$ and $v+d$, the four points form a $4$-term progression, whose six differences take three values. Otherwise one edge is $\{u,(u+v)/2,v\}$ and the other is $\{u-d,u,v\}$ or $\{u,v,v+d\}$. Then $d$ and $d/2$ each occur twice among the six differences, which leaves at most four values.
+\end{proof}
+
+\begin{lem}[{\cite[Prop.~2.6]{GL95}; \cite[Lemma~5.2]{MT26}}]\label{lem:F7}
+If $A$ is a $(4,5)$-set, then $H(A)$ is $F_7$-free.
+\end{lem}
+
+We re-checked Lemma~\ref{lem:F7} by exact computation. By Lemma~\ref{lem:middles} the five edges of a copy of $F_7$ would need five distinct middles, which leaves $54$ choices. For each, the equations $x_a + x_c = 2x_b$ force two equal points or a four-point subset with at most four distinct differences.
+
+\begin{lem}[local sparsity]\label{lem:sparse}
+Let $A$ be a $(4,5)$-set. Every $B\subseteq A$ with $|B|\ge 2$ contains at most $|B|-2$ edges of $H(A)$. In particular, if the components of $H(A)$ that contain an edge have $n_1,\dots,n_c$ vertices and $n = n_1+\dots+n_c$, then $H(A)$ has $m\le n-2c$ edges.
+\end{lem}
+
+\begin{proof}
+Every subset of a $(4,5)$-set is a $(4,5)$-set, hence weak Sidon by Lemma~\ref{lem:weak}, and its $3$-APs are the edges of $H(A)$ inside it. Apply Lemma~\ref{lem:middles} to $B$, and then to the vertex set of each component.
+\end{proof}
+
+\section{The main theorem}\label{sec:main}
+
+From now on hypergraphs are finite and $3$-uniform. Vertices lying in no edge are ignored: $V(H)$ is the set of vertices that lie in an edge, $n = |V(H)|$, $m$ is the number of edges, $c$ is the number of components, and $\tau = \tau(H)$. Let $\cA$ be the class of linear $F_7$-free hypergraphs.
+
+\begin{thm}\label{thm:main}
+Every $H\in\cA$ satisfies
+\[
+15\,\tau(H) \le 3n + 4m + 2c.
+\]
+\end{thm}
+
+\begin{proof}[Proof of Theorem A from Theorem~\ref{thm:main}]
+Let $A$ be a $(4,5)$-set with $|A| = N$, and let $n$, $m$ and $c$ refer to $H(A)$, so that $n\le N$. By Lemmas~\ref{lem:linear} and~\ref{lem:F7}, $H(A)\in\cA$, and by Lemma~\ref{lem:sparse}, $m\le n-2c$. Theorem~\ref{thm:main} gives
+\[
+15\,\tau \le 3n + 4(n-2c) + 2c = 7n - 6c \le 7N - 6c,
+\]
+so $h(A) = N - \tau \ge (8N+6c)/15 \ge 8N/15$ by Lemma~\ref{lem:sidon}. Hence $f(N)\ge 8N/15$ for every $N$, and $c^*\ge 8/15$.
+\end{proof}
+
+\begin{rem}
+When $H(A)$ has an edge, the proof gives $\tau \le \lfloor (7N-6)/15\rfloor$, and for $3\le N\le 28$ this is at most $\lfloor 4N/9\rfloor$. So every $(4,5)$-set with at most $28$ elements contains a Sidon set of at least $\lceil 5N/9\rceil$ elements. By the construction of \cite{EPD26}, no constant larger than $5/9$ can replace $5/9$ here for all sizes. $N = 29$ is the first size where Theorem A does not give it.
+\end{rem}
+
+\begin{rem}
+Ma and Tang used the Henning--Yeo inequality $17\tau \le 5n + 3m$ \cite[Thm.~7]{HY21} with $m\le n-2$, which gives $17\tau \le 8n-6$ and the constant $9/17$. Theorem~\ref{thm:main} puts less weight on vertices and more on edges, which pays off because hypergraphs of $(4,5)$-sets have fewer edges than vertices. Its component term matches the local sparsity bound $m\le n-2c$.
+\end{rem}
+
+\section{Proof of Theorem~\ref{thm:main}, part I: set-up and gadget lemmas}\label{sec:proof1}
+
+\subsection*{Conventions} In a linear hypergraph two vertices lie in at most one common edge, and they are \emph{adjacent} if they do. A vertex of degree $d$ has exactly $2d$ neighbours. The class $\cA$ is closed under deleting vertices and edges. $H - x$ is $H$ without the vertex $x$ and the edges through $x$; $H - f$, for an edge $f$, is $H$ without the edge $f$ only. A \emph{$\tau$-set} of $K$ is a transversal of $K$ with $\tau(K)$ elements. Two vertices are \emph{compatible} in $K$ if some $\tau$-set of $K$ contains both, and \emph{incompatible} otherwise. Put
+\[
+\Phi(H) = 3n + 4m + 2c, \qquad \varphi(H) = \Phi(H) - 15\,\tau(H).
+\]
+Both are additive over components, and $\varphi = 0$ for a single edge.
+
+\subsection*{Facts about \texorpdfstring{$F_7$}{F7}} In $F_7$ the vertex $0$, the \emph{centre}, has degree $3$, and every other vertex has degree $2$.
+\begin{itemize}
+\item[(F-i)] A copy of $F_7$ in a hypergraph contains no edge with a vertex of degree $1$ in that hypergraph, since every vertex of $F_7$ has degree at least $2$ in $F_7$.
+\item[(F-ii)] If a copy contains three edges $\{x,p_k,r_k\}$ $(k=1,2,3)$ through one vertex $x$ and the edge $\{p_1,p_2,p_3\}$, then its fifth edge is $\{r_1,r_2,r_3\}$. Indeed $x$ has degree $3$ in the copy, so it is the centre, and the two edges of $F_7$ avoiding the centre are disjoint and each meets every edge through the centre.
+\item[(F-iii)] If $w$ is a non-centre vertex of a copy $F$, the edges of $F$ through $w$ are $\{w,x,x'\}$ and $\{w,y_1,y_2\}$ with $x$ the centre, and the other three edges of $F$ are $\{x,y_1,s_1\}$, $\{x,y_2,s_2\}$ and $\{x',s_1,s_2\}$. For $w=1$ take $x=0$, $x'=2$, $y_1=3$, $y_2=5$, $s_1=4$, $s_2=6$. The permutation $(12)(34)(56)$ and the permutations of the three edges through $0$ are automorphisms of $F_7$, so all non-centre vertices are alike.
+\end{itemize}
+
+\subsection*{Set-up} Suppose Theorem~\ref{thm:main} fails, and let $H\in\cA$ be a counterexample with the fewest edges. Then
+\begin{itemize}
+\item[(M)] $\varphi(K)\ge 0$ for every $K\in\cA$ with $m(K)<m(H)$;
+\end{itemize}
+$\varphi(H)\le -1$, and $H$ is connected because $\varphi$ is additive over components.
+
+\begin{plem}\label{l1}
+Let $K\in\cA$ be connected.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $m(K)\le m(H)$ and some vertex $y$ is in no $\tau$-set of $K$, then $\varphi(K)\ge 5$.
+\item If $m(K)\le m(H)-2$ and two non-adjacent vertices $p,q$ are each in no $\tau$-set of $K$, then $\varphi(K)\ge 8$.
+\item If $m(K)\le m(H)-3$ and $v,p,q$ are distinct vertices with $p,q$ non-adjacent and $v$ incompatible with both $p$ and $q$, then $\varphi(K)\ge 1$.
+\end{enumerate}
+\end{plem}
+
+\begin{proof}
+(a) First, $\tau(K-y) = \tau(K)$: a transversal of $K-y$ with $\tau(K)-1$ elements, together with $y$, would be a $\tau$-set of $K$ containing $y$. Let $d = \deg y$, let $K-y$ have $k$ components, and let $i$ vertices lose all their edges. Each of these $k+i$ pieces contains a neighbour of $y$, so $k+i\le 2d$. Since $K-y$ has fewer edges than $H$, (M) gives
+\[
+0 \le \varphi(K-y) = \varphi(K) - 5 - 3i - 4d + 2k \le \varphi(K) - 5 - 5i.
+\]
+
+(b) Let $K^+ = K + \{p,q,w\}$ with $w$ a new vertex. It is linear and connected, it is $F_7$-free by (F-i), and it has fewer edges than $H$. A transversal of $K^+$ with $\tau(K)$ elements either avoids $w$, and then it is a $\tau$-set of $K$ containing $p$ or $q$, or contains $w$, and then the rest is a transversal of $K$ with $\tau(K)-1$ elements. Both are impossible, so $\tau(K^+) = \tau(K)+1$ and $0\le\varphi(K^+) = \varphi(K) + 3 + 4 - 15$.
+
+(c) Let $K' = K + \{p,q,w\} + \{w,v,w'\}$ with $w,w'$ new. It is linear and connected. By (F-i) no copy of $F_7$ uses $\{w,v,w'\}$; then $w$ has degree $1$ in what remains, so by (F-i) again no copy uses $\{p,q,w\}$. So $K'\in\cA$, with $m(K)+2<m(H)$ edges. A transversal of $K'$ with $\tau(K)$ elements meets $V(K)$ in a transversal of $K$, so it lies in $V(K)$. It is then a $\tau$-set of $K$ containing $v$ and one of $p,q$, which is impossible. Hence $0\le\varphi(K')\le\varphi(K) + 6 + 8 - 15$.
+\end{proof}
+
+\subsection*{Consequences}
+\begin{itemize}
+\item[(1)] By Lemma~\ref{l1}(a) with $K=H$, every vertex of $H$ is in a $\tau$-set, so $\tau(H-x) = \tau(H)-1$ for every vertex $x$.
+\item[(2)] Call a connected $K\in\cA$ \emph{light} if $\varphi(K)\le 4$. If $K$ is light and $m(K)\le m(H)$, every vertex of $K$ is in a $\tau$-set of $K$, by Lemma~\ref{l1}(a). Hence every nonempty $S\subseteq V(K)$ lies in a transversal of $K$ with at most $\tau(K)+|S|-1$ elements.
+\end{itemize}
+
+\begin{plem}\label{l2}
+Let $x$ have degree $d$, let $H-x$ have components $C_1,\dots,C_k$, and let $i$ vertices lie only in edges through $x$. Then $k+i\le 2d$ and
+\[
+\sum_{j=1}^{k}\varphi(C_j) = \varphi(H) + 10 - 3i - 4d + 2k.
+\]
+Moreover $\tau(H-f) = \tau(H)-1$ for every edge $f$.
+\end{plem}
+
+\begin{proof}
+The first part is the computation in Lemma~\ref{l1}(a), now with $\tau(H-x) = \tau(H)-1$ by (1). For the second, suppose $\tau(H-f) = \tau(H)$, and let $i'$ vertices of $f$ have degree $1$. Every component of $H-f$ contains a vertex of $f$, so $c(H-f)\le 3-i'$. Then $\varphi(H-f) = \varphi(H) - 3i' - 6 + 2c(H-f)\le\varphi(H) - 5i' < 0$, against (M).
+\end{proof}
+
+\begin{plem}\label{l3}
+If $C$ is a light component of $H-x$, then at least two edges through $x$ meet $V(C)$.
+\end{plem}
+
+\begin{proof}
+Suppose only $e = \{x,p,p'\}$ does, with $p\in V(C)$. The edges meeting $V(C)$ are those of $C$ and $e$. Let $H_2$ consist of all other edges, and let $i_2$ be the number of vertices outside $V(C)$ whose only edge is $e$. Every component of $H_2$ and each of these $i_2$ vertices contains a vertex of $e\setminus V(C)$, so $c(H_2)+i_2\le 2$. By (2), $C$ has a $\tau$-set containing $p$; with a $\tau$-set of $H_2$ it covers $H$, so $\tau(H)\le\tau(C)+\tau(H_2)$. Counting gives
+\[
+\Phi(H) = \Phi(C) + \Phi(H_2) + 4 + 3i_2 - 2c(H_2) \ge \Phi(C) + \Phi(H_2).
+\]
+Hence $\varphi(H)\ge\varphi(C)+\varphi(H_2)\ge 0$, a contradiction.
+\end{proof}
+
+\begin{plem}\label{l4}
+Let $C$ be a light component of $H-x$; its \emph{terminals} are its vertices adjacent to $x$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $C$ has exactly two terminals $p,p'$, then they lie on different edges through $x$, and $C$ is a single edge $\{p,p',z\}$. So $\deg z = 1$ and $\deg p = \deg p' = 2$.
+\item If $C$ has exactly three terminals $p_1,p_2,p_3$, on three different edges $\{x,p_k,r_k\}$, then $C$ is the single edge $\{p_1,p_2,p_3\}$ or $\{r_1,r_2,r_3\}\in E(H)$.
+\end{enumerate}
+\end{plem}
+
+\begin{proof}
+In (a) the terminals lie on different edges by Lemma~\ref{l3}. If $m(C)=1$, the edge of $C$ contains the terminals and we are done. Let $m(C)\ge 2$ and let $P$ be the set of terminals. Form $H'$ from $H$ by deleting $V(C)\setminus P$ and the edges of $C$, and adding $f = P\cup\{z\}$ with $z$ new in (a), and $f = P$ in (b). The only other edge of $H'$ through a terminal is its edge through $x$, so $H'$ is linear. It is connected and has fewer edges than $H$.
+
+Let $T'$ be a $\tau$-set of $H'$ and $S = T'\cap P$. If $S=\emptyset$ (so $z\in T'$), then $T'-z$ together with a $\tau$-set of $C$ is a transversal of $H$. If $S\ne\emptyset$, (2) gives a transversal $T_S\supseteq S$ of $C$ with $|T_S|\le\tau(C)+|S|-1$, and $(T'\setminus(S\cup\{z\}))\cup T_S$ is a transversal of $H$. Either way $\tau(H)\le\tau(H')+\tau(C)-1$. In both cases $\Phi(H') = \Phi(H) - \Phi(C) + 15$, so $\varphi(H')\le\varphi(H)-\varphi(C)<0$.
+
+By (M), $H'\notin\cA$, so $H'$ contains a copy $F$ of $F_7$, and $F$ contains $f$ because $H'-f\subseteq H$. In (a) this contradicts (F-i), since $\deg z = 1$. In (b) each $p_k$ has degree at least $2$ in $F$, and its only edges in $H'$ are $f$ and $\{x,p_k,r_k\}$. So $F$ contains the three edges through $x$, and by (F-ii) $\{r_1,r_2,r_3\}$ is an edge of $F$ other than $f$, hence an edge of $H$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}, part II: degrees, caps and the two types}\label{sec:proof2}
+
+\begin{plem}\label{l5}
+Every vertex has degree at most $3$. If $\deg u = 3$, then $H-u$ has exactly two components $C_1,C_2$, no vertex becomes isolated, both components are light, $\varphi(C_1)+\varphi(C_2) = \varphi(H)+2\le 1$, and $\tau(H) = \tau(C_1)+\tau(C_2)+1$.
+\end{plem}
+
+\begin{proof}
+Let $x$ have degree $d$. Let $h$ components of $H-x$ have $\varphi\ge 5$, let $\ell$ be light, and let $i$ be as in Lemma~\ref{l2}. Lemma~\ref{l2} and $\varphi(H)\le -1$ give $5h\le 9 - 3i - 4d + 2(h+\ell)$, that is
+\begin{equation}\tag{i}
+3h + 3i + 4d \le 9 + 2\ell.
+\end{equation}
+The vertex $x$ has $2d$ neighbours. Each light component contains at least two of them (Lemma~\ref{l3}), each other component at least one, and each isolated vertex is one. So
+\begin{equation}\tag{ii}
+2\ell + h + i \le 2d.
+\end{equation}
+Adding gives $4h + 4i + 2d\le 9$, so $d\le 4$.
+
+If $d=4$, then $h=i=0$ and $\ell=4$, with equality in (ii). So each component has exactly two terminals and is a single edge by Lemma~\ref{l4}(a), and $H$ has $13$ vertices and $8$ edges. Each neighbour of $x$ lies on one edge through $x$ and one component edge, each of the $8$ edges contains two neighbours, and the two terminals of a component lie on different edges through $x$. This incidence structure is a union of even cycles, so $4$ neighbours of $x$ meet all $8$ edges. Then $\varphi(H)\ge 39+32+2-60>0$.
+
+If $d=3$, then $h=i=0$ and $2\le\ell\le 3$. If $\ell=3$, the same argument gives $10$ vertices, $6$ edges, $\tau\le 3$ and $\varphi(H)\ge 11$. So $\ell=2$, and Lemma~\ref{l2} gives $\varphi(C_1)+\varphi(C_2) = \varphi(H)+2$. The last claim is (1).
+\end{proof}
+
+\begin{plem}[two types]\label{l6}
+Let $\deg u = 3$, with edges $e_k = \{u,a_k,b_k\}$ for $k=1,2,3$. After renaming, one of the following holds.
+\begin{itemize}
+\item[\textbf{Type I.}] The components of $H-u$ are a single edge $\{a_1,a_2,z\}$ with $\deg z = 1$, and a component $K$ containing $b_1,b_2,a_3,b_3$. In $K$, each of $b_1,b_2$ is incompatible with each of $a_3,b_3$.
+\item[\textbf{Type II.}] The components are a single edge $\{a_1,a_2,a_3\}$ and a component $K$ containing $b_1,b_2,b_3$. The triple $\{b_1,b_2,b_3\}$ is not an edge, and $b_1,b_2,b_3$ are pairwise incompatible in $K$.
+\end{itemize}
+Call the single edge $\capof(u)$. In both types $K$ is connected, $m(K) = m(H)-4$, $\tau(H) = \tau(K)+2$ and $\varphi(K) = \varphi(H)+2\le 1$, so $K$ is light and (2) applies to it.
+\end{plem}
+
+\begin{proof}
+Let $t_j$ be the number of neighbours of $u$ in $C_j$, so $t_1+t_2 = 6$. By Lemma~\ref{l3} each $C_j$ has neighbours on at least two of the $e_k$, so $t_j\in\{2,3,4\}$.
+
+\emph{Case 6.1: some $t_j = 2$.} Lemma~\ref{l4}(a) gives the shape of type I. If a $\tau$-set $T$ of $K$ contained $b_2$ and one of $a_3,b_3$, then $T\cup\{a_1\}$ would be a transversal of $H$ with $\tau(K)+1<\tau(H)$ elements. The same holds for $b_1$ with $a_2$ in place of $a_1$.
+
+\emph{Case 6.2: each $C_j$ has one neighbour on each $e_k$,} say $a_k\in C_1$ and $b_k\in C_2$. Lemma~\ref{l4}(b) for $C_1$ says that $C_1 = \{a_1,a_2,a_3\}$ or $\{b_1,b_2,b_3\}\in E(H)$, and for $C_2$ that $C_2 = \{b_1,b_2,b_3\}$ or $\{a_1,a_2,a_3\}\in E(H)$. Both triples cannot be edges, since together with $e_1,e_2,e_3$ they would form $F_7$. So one component is the single edge on its three terminals and the other triple is not an edge; rename so that the single edge is $\{a_1,a_2,a_3\}$. If a $\tau$-set $T$ of $K$ contained $b_i$ and $b_j$, then $T$ plus the third $a_k$ would be a transversal of $H$ with $\tau(K)+1$ elements.
+
+\emph{Case 6.3: otherwise.} Then one component contains both neighbours of one edge, say $C_1\ni a_1,b_1,a_2$ and $C_2\ni b_2,a_3,b_3$. If a $\tau$-set $T_1$ of $C_1$ contained $a_2$ and one of $a_1,b_1$, then $T_1$ together with a $\tau$-set of $C_2$ through $a_3$, which exists by (2), would be a transversal of $H$ with $\tau(H)-1$ elements. So $a_2$ is incompatible with $a_1$ and $b_1$, which are non-adjacent in $C_1$, and Lemma~\ref{l1}(c) gives $\varphi(C_1)\ge 1$. Symmetrically $\varphi(C_2)\ge 1$, contradicting Lemma~\ref{l5}.
+\end{proof}
+
+By Lemmas~\ref{l3}, \ref{l5} and~\ref{l6}:
+\begin{itemize}
+\item[$(\star)$] For every vertex $v$ of degree $3$, $H-v$ has exactly two components, one of them is the single edge $\capof(v)$, and each meets at least two edges through $v$.
+\end{itemize}
+
+\begin{plem}\label{l7}
+No vertex is of type I.
+\end{plem}
+
+\begin{proof}
+Let $u$ be of type I. The vertices $a_3,b_3$ are non-adjacent in $K$, since their common edge is $e_3$.
+
+\emph{Case 7.1: $b_1,b_2$ are not adjacent.} Let $K' = K + \{a_3,b_3,w\} + \{w,b_1,b_2\}$ with $w$ new. It is linear and connected, with $m(H)-2$ edges. A transversal of $K'$ with $\tau(K)$ elements meets $V(K)$ in a transversal of $K$, so it avoids $w$, and it would be a $\tau$-set of $K$ containing one of $a_3,b_3$ and one of $b_1,b_2$: impossible. So $\varphi(K')\le\varphi(K)+3+8-15\le -3$, and $K'$ contains a copy $F$ of $F_7$. $F$ contains both new edges, since otherwise $w$ would have degree at most $1$ in $F$. Then $w$ has degree $2$ in $F$, so it is not the centre, and (F-iii) applies to $w$.
+\begin{itemize}
+\item[\emph{7.1.a:}] \emph{the centre $x$ is $a_3$ or $b_3$.} Write $\{x,x'\} = \{a_3,b_3\}$. Then $K$ has the edges $\{x,b_1,s_1\}$, $\{x,b_2,s_2\}$ and $\{x',s_1,s_2\}$, so $\deg x = 3$. In $H-x$ the neighbours $u,b_1,b_2$ lie in one component, which contains $e_1$ and $e_2$, and $x',s_1,s_2$ lie on one edge. By $(\star)$ the other component is exactly the edge $\{x',s_1,s_2\}$. Hence no edge outside
+\[
+J = \{e_1, e_2, e_3, \{a_1,a_2,z\}, \{x,b_1,s_1\}, \{x,b_2,s_2\}, \{x',s_1,s_2\}\}
+\]
+contains any of $u,a_1,a_2,z,x,x',s_1,s_2$. $J$ has $10$ vertices, $7$ edges and the transversal $\{u,x,a_1,s_1\}$, so $\varphi(J)\ge 0$ and $H\ne J$. By connectivity some edge $g\notin J$ contains $b_1$ or $b_2$; by the symmetry $(a_1,b_1,s_1)\leftrightarrow(a_2,b_2,s_2)$, say $b_1$. Then $\deg b_1 = 3$. $J-b_1$ is connected and contains the neighbours $u,a_1,x,s_1$ of $b_1$, so the other component of $H-b_1$ meets only the edge $g$ through $b_1$, contradicting $(\star)$.
+\item[\emph{7.1.b:}] \emph{the centre is $b_1$ or $b_2$,} say $b_1$, with $x' = b_2$. Then $K$ has the edges $\{b_1,y_1,s_1\}$, $\{b_1,y_2,s_2\}$ and $\{b_2,s_1,s_2\}$ with $\{y_1,y_2\} = \{a_3,b_3\}$, so $\deg b_1 = 3$. In $H-b_1$ all six neighbours of $b_1$ lie in one component: $e_3$ joins $u,y_1,y_2$; $e_2$ joins $u,a_2,b_2$; $\{a_1,a_2,z\}$ joins $a_2$ and $a_1$; and $\{b_2,s_1,s_2\}$ joins $b_2,s_1,s_2$. So $H-b_1$ is connected, contradicting $(\star)$.
+\end{itemize}
+
+\emph{Case 7.2: $b_1,b_2$ are adjacent,} with $g = \{b_1,b_2,r\}\in E(K)$.
+\begin{itemize}
+\item[\emph{7.2.1.}] Suppose $\deg b_1 = 3$, with third edge $g'$. The component of $H-b_1$ containing $u$ contains $e_2$, $e_3$ and $\{a_1,a_2,z\}$, so the other component is $\Gamma = \capof(b_1)$. By $(\star)$ it meets $g$ and $g'$, so $r\in\Gamma$, and $\Gamma\cap g'$ is one vertex $x$. Write $g' = \{b_1,x,y\}$ and $\Gamma = \{r,x,z'\}$. By Lemma~\ref{l4}(a), $\deg r = \deg x = 2$ and $\deg z' = 1$, and $y,a_3,b_3$ lie in the component of $u$. In particular $a_3,b_3\notin\{r,x,z'\}$.
+\item[\emph{7.2.2:}] \emph{$\deg b_1 = \deg b_2 = 3$ is impossible.} By 7.2.1 for $b_2$, $\capof(b_2)$ is an edge through $r$ other than $g$, hence equals $\Gamma$, and it contains a vertex $x_2$ of the third edge $g''$ of $b_2$. As $x_2$ has degree at least $2$, $x_2 = x$. But then $x$ lies on $g'$, $g''$ and $\Gamma$, which are distinct ($g''=g'$ would share $b_1$ and $b_2$ with $g$), against $\deg x = 2$.
+\item[\emph{7.2.3:}] \emph{$\deg b_1 = \deg b_2 = 2$ is impossible.} Then $g$ is the only edge of $K$ at $b_1$ and at $b_2$. $K$ has another edge, and $r$ lies on one. Let $K_1 = (K - \{b_1,b_2\}) + \{a_3,b_3,w\}$ with $w$ new. It is connected, linear and in $\cA$ by (F-i), with $m(K)$ edges and $n(K)-1$ vertices. Suppose a transversal $T_1$ of $K_1$ had fewer than $\tau(K)$ elements. If $w\in T_1$, then $(T_1-w)\cup\{b_2\}$ would be a transversal of $K$ with fewer than $\tau(K)$ elements. If $w\notin T_1$, then $T_1\cup\{b_2\}$ would be a $\tau$-set of $K$ containing $b_2$ and one of $a_3,b_3$. So $\tau(K_1)\ge\tau(K)$ and $\varphi(K_1)\le\varphi(K)-3<0$, against (M).
+\item[\emph{7.2.4:}] \emph{$\deg b_1 = 3$ and $\deg b_2 = 2$ is impossible;} the other mixed case is symmetric. Use 7.2.1. The edges of $K$ at $b_1,b_2,r,x,z'$ are exactly $g$, $g'$ and $\Gamma$. If $y$ had no other edge in $K$, then $V(K) = \{b_1,b_2,r,x,z',y\}$ could not contain both $a_3$ and $b_3$. So the remaining edges of $K$ form a connected hypergraph $K_y$ that contains $y,a_3,b_3$ and meets $g\cup g'\cup\Gamma$ only in $y$. A transversal of $K$ needs at least two vertices of $\{b_1,b_2,r,x,z'\}$ if it avoids $y$, and at least one if it contains $y$. A transversal containing $b_2$ needs $b_2$ and a vertex of $\Gamma$ besides its vertices in $K_y$, so it has at least $\tau(K_y)+2$ elements. As $b_2$ is in a $\tau$-set of $K$ by (2), and $\{b_2,x\}$ together with a $\tau$-set of $K_y$ is a transversal of $K$, $\tau(K) = \tau(K_y)+2$. Then $y$ is in no $\tau$-set of $K_y$, since such a set plus $r$ would be a transversal of $K$ with $\tau(K)-1$ elements. Hence the $\tau$-sets of $K$ through $b_2$ are exactly the sets $\{b_2,x\}\cup T$ with $T$ a $\tau$-set of $K_y$. As $b_2$ is incompatible with $a_3$ and $b_3$, neither of them is in a $\tau$-set of $K_y$. They are non-adjacent, so Lemma~\ref{l1}(b) gives $\varphi(K_y)\ge 8$. Then $\varphi(K) = \varphi(K_y)+15+12-30\ge 5$, contradicting $\varphi(K)\le 1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{plem}\label{l8}
+No vertex is of type II.
+\end{plem}
+
+\begin{proof}
+Let $u$ be of type II. By Lemma~\ref{l7} every vertex of degree $3$ is of type II, so:
+\begin{itemize}
+\item[$(\star\star)$] For every vertex $v$ of degree $3$, $\capof(v)$ is an edge containing exactly one neighbour of $v$ from each edge through $v$, and its three vertices have degree $2$.
+\end{itemize}
+
+\emph{Step 8.1: $\deg b_k = 2$.} Each $b_k$ has an edge in $K$. If $\deg b_1 = 3$, then $\capof(b_1)$ contains $u$ or $a_1$, and not $u$, which has degree $3$; so it contains $a_1$. The only other edge at $a_1$ is $\{a_1,a_2,a_3\}$, so that is $\capof(b_1)$. But $a_2$ is not adjacent to $b_1$, a contradiction. So each $b_k$ lies in exactly one edge $g_k$ of $K$, and the $g_k$ are not all equal, since $\{b_1,b_2,b_3\}$ is not an edge.
+
+\emph{Case 8.A: $g_1 = g_2 = g = \{b_1,b_2,r\}$ and $g_3\ne g$.} Let $K^- = K - \{b_1,b_2\}$. It is connected, with $n(K)-2$ vertices and $m(K)-1$ edges, and $\tau(K^-) = \tau(K)-1$, by removing $b_1$ from a $\tau$-set through $b_1$. Neither $r$ nor $b_3$ is in a $\tau$-set of $K^-$: such a set would be a transversal of $K$ with $\tau(K)-1$ elements, respectively would give, with $b_1$, a $\tau$-set of $K$ through $b_1$ and $b_3$. As $\varphi(K^-) = \varphi(K)+5\le 6$, Lemma~\ref{l1}(b) shows that $r$ and $b_3$ are adjacent: $g_3 = \{b_3,r,s\}$. If $\deg r = 3$, then $\capof(r)$ contains $b_1$ or $b_2$, hence equals $e_1$ or $e_2$, which contains $u$ of degree $3$, against $(\star\star)$. So $\deg r = 2$, and every other edge of $K$ avoids $b_1,b_2,b_3$ and $r$. A transversal of $K$ through $b_3$ needs a vertex of $g$ as well, so it is larger than $\{r\}$ together with a minimum transversal of the other edges. So $b_3$ is in no $\tau$-set of $K$, contradicting (2).
+
+\emph{Case 8.B: $g_1,g_2,g_3$ are distinct.} Then the $b_k$ are pairwise non-adjacent in $K$. Suppose $g_i\cap g_j = \emptyset$ for some $i\ne j$. Let $K^*$ be $K$ with $b_i$ and $b_j$ identified to one vertex $b^*$. It is linear and connected, with $m(K)$ edges and $n(K)-1$ vertices. A transversal of $K^*$ either avoids $b^*$ and is a transversal of $K$, or contains $b^*$ and gives a transversal of $K$ through $b_i$ and $b_j$ with one more element, which has at least $\tau(K)+1$ elements because $b_i$ and $b_j$ are incompatible. So $\tau(K^*)\ge\tau(K)$ and $\varphi(K^*)\le\varphi(K)-3<0$, hence $K^*$ contains a copy $F$ of $F_7$. $F$ contains both edges through $b^*$: every vertex of $F$ has degree at least $2$ in $F$, and a copy avoiding $b^*$ would lie in $K$. By (F-iii), up to exchanging $i$ and $j$, $g_i = \{b_i,x,x'\}$, $g_j = \{b_j,y_1,y_2\}$, and $K$ has the edges $\{x,y_1,s_1\}$, $\{x,y_2,s_2\}$ and $\{x',s_1,s_2\}$. So $\deg x = 3$. $\capof(x)$ contains $b_i$ or $x'$, and not $b_i$, whose other edge $e_i$ contains $u$; so $\capof(x) = \{x',s_1,s_2\}$. By Step 8.1 applied to $x$, its neighbours $b_i,x',y_1,y_2,s_1,s_2$ have degree $2$. So every edge of $K$ meeting $W = \{b_i,b_j,x,x',y_1,y_2,s_1,s_2\}$ is one of the five listed, and as $K$ is connected, $V(K) = W$. But the third $b_k$ is not in $W$, a contradiction. Hence the $g_k$ pairwise intersect.
+
+\emph{Star.} If some $p$ lies in $g_1\cap g_2\cap g_3$, write $g_k = \{b_k,p,q_k\}$. Then $\deg p = 3$, $\capof(p) = \{q_1,q_2,q_3\}$ as before, and all neighbours of $p$ have degree $2$. So $K = \{g_1,g_2,g_3,\{q_1,q_2,q_3\}\}$, with $(n,m,\tau) = (7,4,2)$ and $\varphi(K) = 9$, not $\le 1$.
+
+\emph{Triangle.} Otherwise $g_1 = \{b_1,t_2,t_3\}$, $g_2 = \{b_2,t_1,t_3\}$ and $g_3 = \{b_3,t_1,t_2\}$. If $\deg t_1 = 3$, then $\capof(t_1)$ contains $t_3$ and $t_2$ (not $b_2$ or $b_3$), hence equals $g_1$, whose third vertex $b_1$ is not adjacent to $t_1$, against $(\star\star)$. So all $t_k$ have degree $2$, $K = \{g_1,g_2,g_3\}$, $(n,m,\tau) = (6,3,2)$ and $\varphi(K) = 2$, not $\le 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}, part III: maximum degree 2 and conclusion}\label{sec:proof3}
+
+\begin{plem}\label{l9}
+$H$ has a vertex of degree $3$.
+\end{plem}
+
+\begin{proof}
+Suppose all degrees are at most $2$. Let $G$ be the graph whose nodes are the edges of $H$, two nodes being adjacent when the edges meet. $G$ is connected and simple, with node degrees at most $3$.
+
+\emph{Step 9.1.} For every hypergraph $L$ with all degrees at most $2$, $\tau(L) = m(L) - \nu(G_L)$, where $G_L$ is its graph and $\nu$ is the matching number. A matching of size $\nu$ gives $\nu$ vertices, each covering two edges, and one more vertex for each remaining edge gives a transversal with $m-\nu$ elements. Conversely, assign each edge to a vertex of a transversal $T$ lying in it. The vertices receiving two edges give a matching of some size $k$, and $m\le |T|+k$.
+
+\emph{Step 9.2 (Gallai's lemma, see \cite{LP86}).} By Lemma~\ref{l2} and Step 9.1 applied to $H$ and to $H-f$, $\nu(G-f) = \nu(G)$ for every node $f$. We show that every maximum matching misses exactly one node. All maximum matchings miss the same number of nodes, and it is at least $1$. Suppose it is at least $2$. Choose a maximum matching $M$ missing two nodes $a,b$ with $\operatorname{dist}(a,b)$ as small as possible; they are not adjacent. Let $w$ be an inner node of a shortest $a$--$b$ path; $M$ covers $w$ by the choice of $a,b$. Among the maximum matchings missing $w$ (one exists, as $\nu(G-w) = \nu(G)$), take $M'$ with $|M\cap M'|$ as large as possible. By the choice of $a,b$, $M'$ covers $a$ and $b$. So at least two nodes are missed by $M'$ and covered by $M$; let $y\ne w$ be one, with $yz\in M$. $M'$ covers $z$, since otherwise $M'+yz$ would be a larger matching; say $zz'\in M'$. Then $M'-zz'+yz$ is a maximum matching missing $w$ with one more edge in common with $M$, a contradiction.
+
+\emph{Step 9.3.} So $m$ is odd and $\tau(H) = (m+1)/2$. Every vertex of degree $2$ gives one edge of $G$, so $n = 3m - |E(G)|\ge 3m - \lfloor 3m/2\rfloor$, and $n\ge 6$ if $m=3$ because $G$ is simple. Then
+\[
+\varphi(H) = 3n + 4m + 2 - \tfrac{15}{2}(m+1)
+\]
+is $0$ for $m=1$, at least $2$ for $m=3$, and at least $m-4\ge 1$ for $m\ge 5$. This contradicts $\varphi(H)<0$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{l5}--\ref{l9} contradict each other: Lemma~\ref{l9} gives a vertex of degree $3$, Lemma~\ref{l6} gives it a type, and Lemmas~\ref{l7} and~\ref{l8} exclude both types. So no counterexample exists, and Theorem~\ref{thm:main} holds.
+\end{proof}
+
+\section{Tight examples and computer checks}\label{sec:checks}
+
+\subsection*{Equality cases} Write $012$ for the edge $\{0,1,2\}$. Equality holds in Theorem~\ref{thm:main} for:
+\begin{itemize}
+\item a single edge, with $(n,m,c,\tau) = (3,1,1,1)$;
+\item three disjoint edges and one edge meeting each of them, $(9,4,1,3)$;
+\item five hypergraphs with $(10,7,1,4)$ on the vertices $0$--$9$: $012\ 034\ 056\ 137\ 258\ 459\ 689$; $012\ 034\ 056\ 078\ 135\ 247\ 689$; $012\ 034\ 056\ 135\ 178\ 279\ 468$; $012\ 034\ 056\ 135\ 278\ 479\ 689$; $012\ 034\ 056\ 137\ 258\ 469\ 789$;
+\item three copies of the first of these, joined by one edge through their three copies of the vertex $7$, with $(30,22,1,12)$;
+\item for every odd $k$, the hypertrees obtained from $k$ disjoint edges by adding $(k-1)/2$ edges one at a time, each meeting three of the original edges in one vertex each and joining three different components. They have $(3k,(3k-1)/2,1,k)$: the $k$ original edges force $\tau\ge k$, and rooting the tree shows that one vertex per original edge suffices.
+\end{itemize}
+Among connected hypergraphs with at most $10$ vertices, the first three items are the only equality cases. So Theorem~\ref{thm:main} cannot be improved as it stands, and $F_7$ shows that the $F_7$-free condition is needed: $\varphi(F_7) = 21+20+2-45 = -2$.
+
+\subsection*{Computer checks} All checks used exact integer arithmetic and exact transversal numbers.
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+Check & Scope & Result \\
+\midrule
+Theorem 1 & all $1{,}140$ isomorphism classes of linear $F_7$-free $3$-graphs with at most $10$ vertices & holds; connected equality cases as listed above \\[2pt]
+Theorem 1 & $16{,}287$ classes with $11$ vertices and at most $10$ edges; $17{,}221$ random ones with up to $40$ vertices; $PG(3,2)$ & holds \\[2pt]
+Theorem 1 & $3{,}300$ further random linear $F_7$-free $3$-graphs with $9$ to $30$ vertices & holds \\[2pt]
+Theorem A & $14$ explicit $(4,5)$-sets with $6$ to $21$ elements, including MT14 of \cite{MT26}, and $225$ random $(4,5)$-sets & $H(A)$ linear, $F_7$-free and with $m\le n-2c$; $h(A)\ge 8|A|/15$ \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+The last two rows, and the first, are reproduced by a short script that needs only Python's standard library and runs in under a minute. It reads the $1{,}140$ classes from a data file; an included generator, which needs networkx, rebuilds that list by an isomorph-free search and finds exactly $1{,}140$ classes. The script, the data file and the generator are in the GitHub repository where this paper is posted, in the folder \texttt{c5b\_check\_8\_15}.
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\subsection*{Where the constant stands} With Theorem A and \cite{EPD26}, $8/15\le c^*\le 5/9$. Every $(4,5)$-set we have computed satisfies $h(A)\ge\lceil 5|A|/9\rceil$, and we expect $c^* = 5/9$.
+
+\subsection*{Beyond 8/15} Theorem~\ref{thm:main} is sharp, so an improvement needs a different inequality or more structure. A natural candidate is
+\[
+11\,\tau(H) \le 3n + 2m + c \quad\text{for every } H\in\cA.
+\]
+With Lemma~\ref{lem:sparse} it would give $h(A)\ge(6|A|+3c)/11$, hence $c^*\ge 6/11$. It holds on all $1{,}140$ classes with at most $10$ vertices, with equality only for $012\ 034\ 056\ 135\ 146\ 237\ 458\ 678$ and $012\ 034\ 056\ 135\ 146\ 278\ 367\ 458$, and it is also tight on the $13$-vertex hypergraph with edges $\{i,i+1,i+3\}$ mod $13$.
+
+\subsection*{Towards 5/9} For hypergraphs of $(4,5)$-sets, the inequality $9\tau\le 3n+m$ would give $h(A)\ge(5|A|+2)/9$ whenever $H(A)$ has an edge, hence $c^* = 5/9$; it is also stated in \cite{OPL26} as ``Conjecture~A''. It fails for general linear $F_7$-free hypergraphs: the two $9$-vertex hypergraphs above have $9\tau = 36 > 35 = 3n+m$. So a proof must use the local sparsity of Lemma~\ref{lem:sparse} inside the argument, not only at the end.
+
+\section*{Statement on AI use}
+
+The proof of Theorem~\ref{thm:main} was found by Claude Fable 5.2 (Anthropic) during a series of prompted problem-solving sessions designed and run by the author. A second model, Claude Opus 5.5 (Anthropic), refereed the proof line by line, wrote the computer checks and drafted this paper. The author is working through the proof and the computer checks.
+
+No human mathematician, including the author, has yet verified every step, so this is a preprint posted for checking. Corrections are very welcome.
+
+\begin{thebibliography}{OPL26}
+
+\bibitem[EPD26]{EPD26} Erd\H{o}s Problem a Day, problem \#757: reader submission 7bkzb8 and its refereed write-up, October 2026. \url{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}
+
+\bibitem[Erd]{Erd} T.~Bloom, Erd\H{o}s problem \#757. \url{https://www.erdosproblems.com/757}
+
+\bibitem[GL95]{GL95} A.~Gy\'arf\'as and J.~Lehel, Linear sets with five distinct differences among any four elements, \emph{J. Combin. Theory Ser. B} \textbf{64} (1995), 108--118.
+
+\bibitem[HY21]{HY21} M.~A.~Henning and A.~Yeo, Affine planes and transversals in $3$-uniform linear hypergraphs, \emph{Graphs Combin.} \textbf{37} (2021), 867--890.
+
+\bibitem[LP86]{LP86} L.~Lov\'asz and M.~D.~Plummer, \emph{Matching Theory}, North-Holland, Amsterdam, 1986.
+
+\bibitem[MT26]{MT26} J.~Ma and Q.~Tang, Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282, 2026. \url{https://arxiv.org/abs/2602.23282}
+
+\bibitem[OPL26]{OPL26} C.~Gilson, Lean 4 proofs for Erd\H{o}s problem \#757, open-problems-lab, 2026. \url{https://github.com/kyleglsn22-spec/open-problems-lab}
+
+\bibitem[Tao26]{Tao26} T.~Tao et al., Optimization constants in mathematics, constant $C_{5b}$, accessed 1 December 2026. \url{https://teorth.github.io/optimizationproblems/constants/5b.html}
+
+\end{thebibliography}
+
+\end{document}
